@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — hayitali.uz</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand"><span class="prompt">$</span>&nbsp;hayitali.uz</a>
+      <a href="index.html" style="color:var(--text-dim);font-size:14px">← saytga qaytish</a>
+    </div>
+  </nav>
+
+  <!-- LOGIN -->
+  <div id="loginView" class="login-shell">
+    <div class="form-card">
+      <h3>$ admin login</h3>
+      <form id="loginForm">
+        <label for="email">email</label>
+        <input type="email" id="email" required autocomplete="username" />
+        <label for="password">parol</label>
+        <input type="password" id="password" required autocomplete="current-password" />
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:20px">kirish</button>
+        <div id="loginMsg" class="msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div id="panelView" class="container" style="display:none">
+    <div class="admin-head">
+      <h2 style="margin:0">loyihalarni boshqarish</h2>
+      <button id="signOutBtn" class="btn">chiqish</button>
+    </div>
+
+    <div class="card">
+      <h3 id="formTitle">yangi loyiha qo'shish</h3>
+      <form id="projectForm">
+        <label for="icon">ikonka (emoji)</label>
+        <input type="text" id="icon" placeholder="🔥" />
+
+        <label for="title">sarlavha</label>
+        <input type="text" id="title" required />
+
+        <label for="description">tavsif</label>
+        <textarea id="description" required></textarea>
+
+        <label for="link">havola</label>
+        <input type="url" id="link" placeholder="https://github.com/..." />
+
+        <label for="status">holati</label>
+        <select id="status" style="width:100%;background-color:var(--bg-alt);border:1px solid var(--border);border-radius:3px;color:var(--text);font-family:var(--font-mono);font-size:14px;padding:12px 14px">
+          <option value="live">live</option>
+          <option value="in progress">in progress</option>
+        </select>
+
+        <label for="tags">teglar (vergul bilan)</label>
+        <input type="text" id="tags" placeholder="HTML, CSS, JavaScript" />
+
+        <label for="sortOrder">tartib raqami</label>
+        <input type="number" id="sortOrder" value="0" />
+
+        <div class="btn-row" style="margin-top:22px">
+          <button type="submit" id="submitBtn" class="btn btn-primary">loyiha qo'shish</button>
+          <button type="button" id="cancelEditBtn" class="btn" style="display:none">bekor qilish</button>
+        </div>
+        <div id="formMsg" class="msg"></div>
+      </form>
+    </div>
+
+    <h3 style="margin-top:36px">mavjud loyihalar</h3>
+    <div id="projectList"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
